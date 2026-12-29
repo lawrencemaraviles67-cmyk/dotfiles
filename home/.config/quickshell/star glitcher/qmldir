@@ -1,0 +1,8 @@
+module StarGlitcher
+singleton ModeData 1.0 ModeData.qml
+GlitchText 1.0 GlitchText.qml
+ZoriumSigil 1.0 ZoriumSigil.qml
+SpectrumVisualizer 1.0 SpectrumVisualizer.qml
+TopGlitchBar 1.0 TopGlitchBar.qml
+ModeDock 1.0 ModeDock.qml
+CenterCoreOverlay 1.0 CenterCoreOverlay.qml

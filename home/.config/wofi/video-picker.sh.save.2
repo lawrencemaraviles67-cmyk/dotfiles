@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+WALLPAPER_DIR="/home/kin/Downloads"
+
+# Dynamically lists all actual mp4 and webm files in Downloads
+SelectedWallpaper=$(find "$WALLPAPER_DIR" -maxdepth 1 -type f \( -iname "*.mp4" -o -iname "*.webm" \) -printf "%f\n" | wofi --show dmenu --conf "$HOME/.config/wofi/wallpaper_config")
+
+if [ -n "$SelectedWallpaper" ]; then
+    # 1. Kill old backends completely to clear the canvas
+    killall mpvpaper 2>/dev/null
+    sleep 0.2
+
+    # 2. Run the video wallpaper using a native centered iris transition
+    mpvpaper -o "no-audio --loop --vf=lavfi=[xfade=transition=irisout:duration=1.5:offset=0]" "*" "$WALLPAPER_DIR/$SelectedWallpaper" &
+
+    # 3. Generate terminal colors using the backup reference image
+    wal -i "$WALLPAPER_DIR/minimalist-purple.jpg" -q
+    kitty @ set-colors -a "~/.cache/wal/colors-kitty.conf"
+fi

@@ -1,0 +1,31 @@
+{
+ "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+"logo": {
+    "type": "auto",
+    "source": "/home/kino/gig.txt",
+    "padding": {
+        "right": 4
+    }
+},x
+"modules": [
+    "title",
+    "separator",
+    "os",
+    "uptime",
+    "packages",
+    "shell",
+    "de",
+    "wm",
+    "wmtheme",
+    "theme",
+    "icons",
+    "font",
+    "cursor",
+    "terminal",
+    "terminalfont",
+    "memory",
+    "locale",
+    "break",
+    "colors"
+  ]
+}

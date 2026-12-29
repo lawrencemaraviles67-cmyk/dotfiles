@@ -1,0 +1,11 @@
+[credential "https://github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[user]
+	name = lawrencemaraviles67-cmyk
+	email = lawrencemaraviles67-cmyk@https://github.com
+[alias]
+	gud = !echo \"You are now gud at git.\"

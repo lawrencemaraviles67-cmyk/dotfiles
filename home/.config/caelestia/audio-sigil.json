@@ -1,0 +1,11 @@
+{
+    "enabled": false,
+    "floatHeight": 5,
+    "idleSpin": 12,
+    "posX": 0.5,
+    "restMargin": 4,
+    "riseHeight": 55,
+    "sensitivity": 1.2,
+    "sigilOpacity": 1,
+    "sigilSize": 220
+}

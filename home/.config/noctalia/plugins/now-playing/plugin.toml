@@ -1,0 +1,8 @@
+id = "local/now-playing"
+name = "Now Playing Text"
+version = "1.0.0"
+plugin_api = 32
+
+[[desktop_widget]]
+id = "text"
+entry = "widget.luau"

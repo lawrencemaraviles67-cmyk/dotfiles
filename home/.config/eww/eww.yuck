@@ -1,0 +1,15 @@
+(defwindow mac_pill
+  :monitor 0
+  :windowtype "dock"
+  :geometry (geometry :x "0%"
+                      :y "0px"        ; Floating slightly below the top bezel
+                      :width "180px"  ; Horizontal length of the pill
+                      :height "32px"  ; Vertical thickness
+                      :anchor "top center")
+  :reserve (struts :side "top" :distance "45px")
+  (pill_layout))
+
+(defwidget pill_layout []
+  (box :class "invisible-pill"
+    ;; Invisible text keeps the box expanded properly without displaying anything
+    (label :text "")))

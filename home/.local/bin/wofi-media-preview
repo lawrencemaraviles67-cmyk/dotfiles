@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+
+# Change this path to the directory where your mp4, webm, and png files live
+TARGET_DIR="$HOME/Videos"
+CACHE_DIR="$HOME/.cache/wofi-previews"
+mkdir -p "$CACHE_DIR"
+
+declare -A display_map
+wofi_input=""
+
+while IFS= read -r file; do
+    base=$(basename "$file")
+    # Fix an expression syntax check from the previous version
+    ext=$(echo "${file##*.}" | tr '[:upper:]' '[:lower:]')
+    thumb_path="$CACHE_DIR/${base}.png"
+
+    if [ ! -f "$thumb_path" ]; then
+        case "$ext" in
+            mp4|webm|mkv|mov)
+                ffmpegthumbnailer -i "$file" -o "$thumb_path" -s 128 -t 10% 2>/dev/null
+                ;;
+            png|jpg|jpeg|webp)
+                convert "$file" -thumbnail 128x128 "$thumb_path" 2>/dev/null
+                ;;
+        esac
+    fi
+
+    if [ -f "$thumb_path" ]; then
+        wofi_line="img:$thumb_path:text:$base"
+    else
+        wofi_line="$base"
+    fi
+
+    wofi_input+="$wofi_line\n"
+    display_map["$wofi_line"]="$file"
+done < <(find "$TARGET_DIR" -type f \( -name "*.png" -o -name "*.mp4" -o -name "*.webm" \))
+
+selected=$(echo -e "$wofi_input" | wofi --dmenu -p "🪐 Scanning Orbit...")
+
+if [ -n "$selected" ]; then
+    chosen_file="${display_map[$selected]}"
+    xdg-open "$chosen_file" &
+fi

@@ -1,0 +1,9 @@
+# Force hyprlax to allow transparent rendering windows to pass through its layers
+[options]
+blur = false
+fps = 60
+
+[[layers]]
+path = "~/Pictures/11.png"
+speed = 0.0
+alpha = true     # <-- MAKE SURE THIS IS SET TO TRUE

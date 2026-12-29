@@ -1,0 +1,32 @@
+#[general]
+# framerate = 144
+[output]
+# Choose how cava draws the equalizer bars
+method = noncurses
+[color]
+gradient = 1
+gradient_count = 2
+# gradient_color_1 = '{{colors.primary.dark.hex}}'
+# gradient_color_1 = '{{colors.surface_container_lowest.dark.hex}}'
+# default here
+# gradient_color_1 = '{{colors.surface_container.default.hex}}'
+# gradient_color_2 = '{{colors.secondary.default.hex}}'
+# not default
+# gradient_color_2 = '{{colors.tertiary.dark.hex}}'
+# gradient_color_1 = '{{colors.surface_container_high.dark.hex}}'
+
+# gradient_color_2 = '{{colors.primary.dark.hex}}'
+# gradient_color_1 = '{{colors.surface_container_highest.dark.hex}}'
+
+# TOP: The medium-light green highlight peak
+# gradient_color_2 = '{{colors.on_primary_container.dark.hex}}'
+
+
+
+
+# BOTTOM: Medium color layer (A clean, visible mid-tone green base)
+gradient_color_1 = '{{colors.surface_bright.dark.hex}}'
+
+# TOP: Medium-light layer (A soft, illuminated mint highlight without neon glare)
+gradient_color_2 = '{{colors.on_primary_container.dark.hex}}'
+

@@ -1,0 +1,8 @@
+[wallpaper]
+enabled = false
+
+[theme]
+source = "wallpaper"
+wallpaper_scheme = "m3-content"
+
+

@@ -1,0 +1,89 @@
+/* Universal Settings - Clear Default Backgrounds so Hyprglass can shine through */
+* {
+    border: none;
+    box-shadow: none;
+}
+
+/* Main Dashboard Window Container */
+window {
+    margin: 0px;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    font-size: 13px;
+    
+    /* Low opacity lets Hyprglass distort and blur the blue planet perfectly */
+    background-color: rgba(10, 13, 22, 0.35); 
+    
+    /* Premium rounded aerospace cockpit viewport */
+    border-radius: 12px; 
+    
+    /* Elegant purple atmospheric border matching the outer ring in your image */
+    border: 1px solid rgba(139, 92, 246, 0.4); 
+    
+    /* Subtle outer glow that blends with the wallpaper's space dust */
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+}
+
+/* Outer Padding */
+#outer-box {
+    padding: 16px;
+}
+
+/* Command Console / Search Bar */
+#input {
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 8px; /* Matching rounded style */
+    
+    /* Slightly darker glass panel for the input field to keep text legible */
+    background-color: rgba(5, 6, 10, 0.5); 
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    
+    /* Crisp, clean, ice-white text */
+    color: #f8fafc; 
+}
+
+/* Active Search Field Focus */
+#input:focus {
+    /* Locks on with the vibrant cyan flare color from the left side of the planet */
+    border: 1px solid rgba(56, 189, 248, 0.6); 
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+}
+
+/* Results Area */
+#scroll {
+    margin: 0px;
+}
+
+/* Application / Program Item Rows */
+#entry {
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin-bottom: 2px;
+}
+
+/* ─── APPLICATION ICONS STYLING ─── */
+#img {
+    margin-right: 14px;      /* Keeps spacing between icon and name */
+    background: transparent;  /* Removes gray backgrounds behind logos */
+    vertical-align: middle;   /* Aligns them center with text */
+}
+
+/* Console Text List */
+#text {
+    color: #cbd5e1; /* Clean telemetry silver-white */
+    font-weight: 500;
+    vertical-align: middle;
+}
+
+/* Selected Line / Hover Target */
+#entry:selected {
+    /* Translucent white glass pill highlight */
+    background-color: rgba(255, 255, 255, 0.08); 
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+#entry:selected #text {
+    color: #ffffff; 
+    font-weight: 600;
+}
+

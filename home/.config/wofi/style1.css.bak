@@ -1,0 +1,61 @@
+@import url("/home/kin/.cache/matugen/colors.css");
+
+/* 1. Main Window Container */
+#window {
+    margin: 0px;
+    border: 2px solid var(--primary);
+    border-radius: 20px; /* Highly rounded fluid corners */
+    /* Comfortable transparent frosted overlay using Matugen base */
+    background-color: rgba(11, 14, 20, 0.65); 
+    font-family: "Inter", "Roboto", "Cantarell", sans-serif; /* Clean Sans-Serif Typeface */
+}
+
+/* 2. Main Structural Layout Frame */
+#outer-box {
+    margin: 20px; /* Comfortable edge framing */
+    padding: 10px;
+    /* Pulls Caelestia's live asset using a rigid absolute file tracking link */
+    background-image: url("/home/kin/.local/state/caelestia/wallpaper/current");
+    background-repeat: no-repeat;
+    background-size: 260px auto;
+    background-position: left center;
+}
+
+/* 3. Shift the Content Elements to Sit Beside the Wallpaper Thumbnail */
+#input, #scroll {
+    margin-left: 240px; /* Gives the sidebar wallpaper thumbnail exact breathing room */
+}
+
+/* 4. The Search Box Layout */
+#input {
+    margin-bottom: 18px;
+    padding: 12px 16px; /* Generous padding for high comfort */
+    border: 1px solid var(--outline_variant);
+    border-radius: 12px;
+    background-color: rgba(20, 25, 35, 0.8);
+    color: var(--on_surface);
+    font-size: 15px;
+}
+
+/* 5. Navigation List Configuration */
+#scroll {
+    background-color: transparent;
+}
+
+#entry {
+    padding: 10px 14px; /* Spacious, comfortable select target height */
+    margin: 3px 0px;
+    border-radius: 10px;
+    background-color: transparent;
+    color: var(--on_surface_variant);
+}
+
+/* 6. Selection Accent */
+#entry:selected {
+    background-color: var(--primary);
+    color: var(--on_primary);
+}
+
+#img {
+    margin-right: 14px; /* Comfortable spacing between icon and text label */
+}

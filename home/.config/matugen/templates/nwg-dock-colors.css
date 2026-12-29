@@ -1,0 +1,5 @@
+@define-color background #{{colors.surface.default.hex_stripped}};
+@define-color border #{{colors.primary.default.hex_stripped}};
+@define-color text {{colors.surface_bright.dark.hex}};
+@define-color accent #{{colors.on_primary_container.default.hex_stripped}};
+	

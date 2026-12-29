@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+# Directory for user 'kin'
+WALLPAPER_DIR="/home/kin/Downloads"
+
+# Check and start the awww-daemon
+if ! pgrep -x "awww-daemon" > /dev/null; then
+    awww-daemon &
+    sleep 0.5
+fi
+
+# Filter your three specific files via Wofi
+SelectedWallpaper=$(printf "11.gif\nblack.gif\nYO.png\nminimalist-purple.jpg\nviolet.jpg\n4k-space.jpg\ntung.jpg\nNikola.png\nlam.jpg\nwin.png\ngifas.gif\nSpace_station.png\nRoblox.png\ncGung.jpg" | wofi --show dmenu --conf "$HOME/.config/wofi/wallpaper_config")
+
+# Send the image path to the awww binary
+if [ -n "$SelectedWallpaper" ]; then
+    awww img "$WALLPAPER_DIR/$SelectedWallpaper" \
+        --transition-type "center" \
+        --transition-duration 2
+
+     # ---> ADD THESE TWO LINES HERE <---
+    wal -i "$WALLPAPER_DIR/$SelectedWallpaper" -q
+    kitty @ set-colors -a "~/.cache/wal/colors-kitty.conf"
+fi

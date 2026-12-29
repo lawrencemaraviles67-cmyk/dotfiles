@@ -1,0 +1,29 @@
+x#!/usr/bin/env bash
+
+# Directory for user 'kin'
+WALLPAPER_DIR="/home/kin/Downloads"
+
+# Filter your specific files via Wofi (Now including mp4 files)
+SelectedWallpaper=$(printf "capture(2).mp4\n11.mp4\n11.gif\nblack.gif\nny0.png\nminimalist-purple.jpg\nviolet.jpg\n4k-space.jpg\ntung.jpg\nNikola.png\nlam.jpg\nwin.png\ngifas.gif" | wofi --show dmenu --conf "$HOME/.config/wofi/wallpaper_config")
+
+# Apply selection if something was picked
+if [ -n "$SelectedWallpaper" ]; then
+    
+    # 1. Kill old wallpaper runners so they don't fight
+    killall mpvpaper awww-daemon awww 2>/dev/null
+    
+    # 2. Check if the file is a video or a static image/gif
+    if [[ "$SelectedWallpaper" == *.mp4 || "$SelectedWallpaper" == *.webm || "$SelectedWallpaper" == *.mkv ]]; then
+        # Launch video wallpaper across all screens
+        mpvpaper -o "no-audio --loop" "*" "$WALLPAPER_DIR/$SelectedWallpaper" &
+    else
+        # Launch static/gif wallpaper using your old awww daemon
+        awww-daemon & sleep 0.5
+        awww img "$WALLPAPER_DIR/$SelectedWallpaper" --transition-type "center" --transition-duration 2 \
+        --target "*" &
+    fi
+
+    # 3. Keep your awesome color switching features completely intact!
+    wal -i "$WALLPAPER_DIR/$SelectedWallpaper" -q
+    kitty @ set-colors -a "~/.cache/wal/colors-kitty.conf"
+fi

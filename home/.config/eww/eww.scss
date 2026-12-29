@@ -1,0 +1,19 @@
+/* Wipe out default GTK window backgrounds */
+window {
+  background-color: transparent;
+}
+
+.invisible-pill {
+  /* Premium frosted-glass appearance */
+  background-color: rgba(20, 20, 20, 0.7); 
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  /* Perfect Capsule Curve */
+  border-radius: 20px; 
+  overflow: hidden;
+
+  /* Hides the placeholder text completely */
+  color: transparent;
+  font-size: 1px;
+}

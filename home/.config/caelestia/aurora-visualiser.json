@@ -1,0 +1,16 @@
+{
+    "attack": 0.5,
+    "autoHide": false,
+    "beatPunch": 1,
+    "decay": 0.09,
+    "driftSpeed": 1,
+    "enabled": true,
+    "fromTop": false,
+    "glow": 2.2,
+    "heightRatio": 0.8,
+    "idleOpacity": 0.3,
+    "renderScale": 1,
+    "schemeColours": true,
+    "sensitivity": 1.03,
+    "waviness": 1
+}

@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+WALLPAPER_DIR="/home/kin/Pictures"
+
+# Dynamically lists all actual mp4 and webm files in Downloads
+SelectedWallpaper=$(find "$WALLPAPER_DIR" -maxdepth 1 -type f \( -iname "*.mp4" -o -iname "*.webm" \) -printf "%f\n" | wofi --show dmenu --conf "$HOME/.config/wofi/wallpaper_config")
+
+if [ -n "$SelectedWallpaper" ]; then
+    # 1. Kill old backends completely to clear the canvas
+    killall mpvpaper 2>/dev/null
+    sleep 0.2
+    --transition-type "center" \ 
+    --transition-duration 2
+
+    # 2. Run the video wallpaper cleanly using native mpv window properties
+    mpvpaper -o "--hwdec=auto-safe --vo-gpu --loop --no-audio" eDP-1  "$WALLPAPER_DIR/$SelectedWallpaper" & echo
+fi

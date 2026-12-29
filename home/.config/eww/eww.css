@@ -1,0 +1,13 @@
+window {
+  background-color: transparent;
+}
+
+.mac-notch {
+  background-color: #000000;
+  color: #ffffff;
+  border-bottom-left-radius: 18px;
+  border-bottom-right-radius: 18px;
+  font-family: '-apple-system', BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+}

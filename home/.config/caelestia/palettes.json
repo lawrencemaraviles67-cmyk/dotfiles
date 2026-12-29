@@ -1,0 +1,142 @@
+{
+ "items": [
+  {
+   "id": "mdab834de",
+   "name": "matugen: cava",
+   "enabled": true,
+   "input": "",
+   "template": "#[general]\n# framerate = 144\n[output]\n# Choose how cava draws the equalizer bars\nmethod = noncurses\n[color]\ngradient = 1\ngradient_count = 2\n# gradient_color_1 = '{{colors.primary.dark.hex}}'\n# gradient_color_1 = '{{colors.surface_container_lowest.dark.hex}}'\n# default here\n# gradient_color_1 = '{{colors.surface_container.default.hex}}'\n# gradient_color_2 = '{{colors.secondary.default.hex}}'\n# not default\n# gradient_color_2 = '{{colors.tertiary.dark.hex}}'\n# gradient_color_1 = '{{colors.surface_container_high.dark.hex}}'\n\n# gradient_color_2 = '{{colors.primary.dark.hex}}'\n# gradient_color_1 = '{{colors.surface_container_highest.dark.hex}}'\n\n# TOP: The medium-light green highlight peak\n# gradient_color_2 = '{{colors.on_primary_container.dark.hex}}'\n\n\n\n\n# BOTTOM: Medium color layer (A clean, visible mid-tone green base)\ngradient_color_1 = '{{colors.surface_bright.dark.hex}}'\n\n# TOP: Medium-light layer (A soft, illuminated mint highlight without neon glare)\ngradient_color_2 = '{{colors.on_primary_container.dark.hex}}'\n\n",
+   "output": "~/.config/cava/config",
+   "script": "pkill -USR1 cava"
+  },
+  {
+   "id": "m47d16789",
+   "name": "matugen: glava",
+   "enabled": false,
+   "input": "",
+   "template": "/* center radius (pixels) */\n#define C_RADIUS 230\n/* center line thickness (pixels) */\n#define C_LINE 1.5\n/* outline color */\n#define OUTLINE {{colors.surface_container_highest.dark.hex}}\n/* Amplify magnitude of the results each bar displays */\n#define AMPLIFY 150\n/* Angle (in radians) for how much to rotate the visualizer */\n#define ROTATE (PI / 2)\n/* Whether to switch left/right audio buffers */\n#define INVERT 0\n/* Whether to fill in the space between the line and inner circle */\n#define C_FILL 0\n/* Whether to apply a post-processing image smoothing effect\n   1 to enable, 0 to disable. Only works with `xroot` transparency,\n   and improves performance if disabled. */\n#define C_SMOOTH 1\n\n/* Gravity step, overrude frin `smooth_parameters.glsl` */\n#request setgravitystep 6.0\n\n/* Smoothing factor, override from `smooth_parameters.glsl` */\n#request setsmoothfactor 0.01\n",
+   "output": "~/.config/glava/circle.glsl",
+   "script": ""
+  },
+  {
+   "id": "md5752e0e",
+   "name": "matugen: glavabars",
+   "enabled": false,
+   "input": "",
+   "template": "/* center radius (pixels) */\n#define C_RADIUS 230\n/* center line thickness (pixels) */\n#define C_LINE 2\n/* outline color */\n#define OUTLINE {{colors.surface_container_lowest.dark.hex}}\n/* number of bars (use even values for best results) */\n#define NBARS 300\n/* width (in pixels) of each bar*/\n#define BAR_WIDTH 3.5\n/* outline color */\n#define BAR_OUTLINE OUTLINE\n/* outline width (in pixels, set to 0 to disable outline drawing) */\n#define BAR_OUTLINE_WIDTH 0\n/* Amplify magnitude of the results each bar displays */\n#define AMPLIFY 300\n/* Bar color */ \n#define COLOR ({{colors.surface_container.dark.hex}} * ((d / 40) + 1))\n/* Angle (in radians) for how much to rotate the visualizer */\n#define ROTATE (PI / 2)\n/* Whether to switch left/right audio buffers */\n#define INVERT 0\n/* Aliasing factors. Higher values mean more defined and jagged lines.\n   Note: aliasing does not have a notable impact on performance, but requires\n   `xroot` transparency to be enabled since it relies on alpha blending with\n   the background. */\n#define BAR_ALIAS_FACTOR 1.2\n#define C_ALIAS_FACTOR 1.8\n/* Offset (Y) of the visualization */\n#define CENTER_OFFSET_Y 0\n/* Offset (X) of the visualization */\n#define CENTER_OFFSET_X 0\n\n/* Gravity step, override from `smooth_parameters.glsl` */\n#request setgravitystep 5.0\n\n/* Smoothing factor, override from `smooth_parameters.glsl` */\n#request setsmoothfactor 0.02\n",
+   "output": "~/.config/glava/radial.glsl",
+   "script": ""
+  },
+  {
+   "id": "m53a9edcb",
+   "name": "matugen: nwg_dock",
+   "enabled": true,
+   "input": "",
+   "template": "@define-color background #{{colors.surface.default.hex_stripped}};\n@define-color border #{{colors.primary.default.hex_stripped}};\n@define-color text {{colors.surface_bright.dark.hex}};\n@define-color accent #{{colors.on_primary_container.default.hex_stripped}};\n\t\n",
+   "output": "~/.config/nwg-dock-hyprland/colors.css",
+   "script": ""
+  },
+  {
+   "id": "m9e0a4447",
+   "name": "matugen: woficolors",
+   "enabled": true,
+   "input": "",
+   "template": "@define-color background #{{colors.surface.default.hex_stripped}};\n@define-color border #{{colors.primary.default.hex_stripped}};\n@define-color text #{{colors.on_surface.default.hex_stripped}};\n@define-color accent #{{colors.on_primary_container.default.hex_stripped}};\n",
+   "output": "~/.config/wofi/woficolors.css",
+   "script": ""
+  },
+  {
+   "id": "m4b3a8fb0",
+   "name": "matugen: kitty",
+   "enabled": true,
+   "input": "",
+   "template": "# --- Main Colors ---\nbackground            {{ colors.surface.default.hex }}\nforeground            {{ colors.on_surface.default.hex }}\ncursor                {{ colors.on_surface.default.hex }}\ncursor_text_color     {{ colors.surface.default.hex }}\n\nselection_background  {{ colors.secondary_container.default.hex }}\nselection_foreground  {{ colors.on_secondary_container.default.hex }}\n\nurl_color             {{ colors.tertiary.default.hex }}\n\n# --- ANSI Colors ---\ncolor0                {{ colors.surface.default.hex }}\ncolor1                {{ colors.primary.default.hex }}\ncolor2                {{ colors.primary.default.hex }}\ncolor3                {{ colors.secondary.default.hex }}\ncolor4                {{ colors.primary.default.hex }}\ncolor5                {{ colors.tertiary_fixed_dim.default.hex }}\ncolor6                {{ colors.secondary_fixed_dim.default.hex }}\ncolor7                {{ colors.on_surface.default.hex }}\n\ncolor8                {{ colors.surface_variant.default.hex }}\ncolor9                {{ colors.primary_container.default.hex }}\ncolor10               {{ colors.tertiary_container.default.hex }}\ncolor11               {{ colors.secondary_container.default.hex }}\ncolor12               {{ colors.primary_container.default.hex }}\ncolor13               {{ colors.on_secondary_fixed_variant.default.hex }}\ncolor14               {{ colors.on_tertiary_fixed_variant.default.hex }}\ncolor15               {{ colors.on_surface_variant.default.hex }}\n\n# --- Starship Prompt Bubbles ---\ncolor255              {{ colors.primary_container.default.hex }}\ncolor254              {{ colors.primary.default.hex }}\ncolor253              {{ colors.secondary_container.default.hex }}\ncolor252              {{ colors.secondary.default.hex }}\ncolor251              {{ colors.tertiary_container.default.hex }}\ncolor250              {{ colors.tertiary.default.hex }}\ncolor249              {{ colors.primary_container.default.hex }}\ncolor248              {{ colors.primary.default.hex }}\n\ncolor232              {{ colors.on_primary_container.default.hex }}\ncolor233              {{ colors.on_primary.default.hex }}\ncolor234              {{ colors.on_secondary_container.default.hex }}\ncolor235              {{ colors.on_secondary.default.hex }}\ncolor236              {{ colors.on_tertiary_container.default.hex }}\ncolor237              {{ colors.on_tertiary.default.hex }}\ncolor238              {{ colors.on_primary_container.default.hex }}\ncolor239              {{ colors.on_primary.default.hex }}\ncolor240              {{ colors.on_primary_container.default.hex }}\n\n# Matched with unthemed light/dark\ncolor243              {{ colors.primary.default.hex }}\ncolor244              {{ colors.primary.default.hex }}\ncolor245              {{ colors.outline_variant.default.hex }}\n\n# --- UI Elements ---\nactive_tab_foreground   {{ colors.on_primary.default.hex }}\nactive_tab_background   {{ colors.primary.default.hex }}\ninactive_tab_foreground {{ colors.on_primary_container.default.hex }}\ninactive_tab_background {{ colors.primary_container.default.hex }}\n\nactive_border_color     {{ colors.primary.default.hex }}\ninactive_border_color   {{ colors.outline.default.hex }}\n\n# --- Marks ---\nmark1_foreground        {{ colors.on_primary_fixed.default.hex }}\nmark1_background        {{ colors.primary_fixed.default.hex }}\nmark2_foreground        {{ colors.on_secondary_fixed.default.hex }}\nmark2_background        {{ colors.secondary_fixed.default.hex }}\nmark3_foreground        {{ colors.on_tertiary_fixed.default.hex }}\nmark3_background        {{ colors.tertiary_fixed.default.hex }}\n",
+   "output": "~/.config/kitty/current-theme.conf",
+   "script": "kitty +kitten themes --reload-in=all current-theme"
+  },
+  {
+   "id": "mc9651b60",
+   "name": "matugen: hyprlock",
+   "enabled": true,
+   "input": "",
+   "template": "# Matugen generated output layout for Hyprlock variables\n$accent = rgb({{colors.primary.default.hex_stripped}})\n$accentAlpha = rgba({{colors.primary.default.hex_stripped}}ff)\n\n$background = rgb({{colors.surface.default.hex_stripped}})\n$backgroundAlpha = rgba({{colors.surface.default.hex_stripped}}80) # 50% opacity glass effect\n\n$text = rgb({{colors.on_surface.default.hex_stripped}})\n$font_accent = rgb({{colors.secondary.default.hex_stripped}})\n",
+   "output": "~/.config/hypr/colors.conf",
+   "script": ""
+  },
+  {
+   "id": "m9b0fcb93",
+   "name": "matugen: forwlogout",
+   "enabled": true,
+   "input": "",
+   "template": "@define-color base {{colors.surface.default.hex}};\n@define-color surface {{colors.surface_container.default.hex}};\n@define-color primary {{colors.primary.default.hex}};\n@define-color on_primary {{colors.on_primary.default.hex}};\n@define-color text {{colors.on_surface.default.hex}};\n",
+   "output": "~/.config/wlogout/colors.css",
+   "script": ""
+  },
+  {
+   "id": "m79294d08",
+   "name": "matugen: hyprlandborders",
+   "enabled": true,
+   "input": "",
+   "template": "hl.config({\n  general = {\n    border_size = 2,\n    col = {\n      active_border = {\n        colors = { '{{colors.on_primary_container.dark.hex}}', '{{colors.surface_bright.dark.hex}}' },\n        angle = 90\n      },\n      inactive_border = '{{colors.surface_bright.dark.hex}}', \n    },\n  },\n})\n\nhl.curve(\"linear\", { type = \"bezier\", points = { {0, 0}, {1, 1} } })\n\n-- 2. Correct Syntax for Animations: Pass a single flat table\nhl.animation({ leaf = \"borderangle\", enabled = true, speed = 20, bezier = \"linear\", style = \"loop\" })\n",
+   "output": "~/.config/hypr/modules/borders3.lua",
+   "script": ""
+  },
+  {
+   "id": "m8992773c",
+   "name": "matugen: nwg-drawer",
+   "enabled": true,
+   "input": "",
+   "template": "@define-color background #{{colors.surface.default.hex_stripped}};\n@define-color border #{{colors.primary.default.hex_stripped}};\n@define-color text #{{colors.on_surface.default.hex_stripped}};\n@define-color accent #{{colors.on_primary_container.default.hex_stripped}};\n\t\n",
+   "output": "~/.config/nwg-drawer/colors.css",
+   "script": "~/reload.sh"
+  },
+  {
+   "id": "mf498966c",
+   "name": "matugen: rofi",
+   "enabled": true,
+   "input": "",
+   "template": "* {\n    background:     {{colors.surface.default.hex}};\n    background-alt: {{colors.surface_container.default.hex}};\n    foreground:     {{colors.on_surface.default.hex}};\n    selected:       {{colors.primary.default.hex}};\n    active:         {{colors.tertiary.default.hex}};\n    urgent:         {{colors.error.default.hex}};\n}\n",
+   "output": "~/.config/rofi/colors.rasi",
+   "script": "noctalia msg config-reload"
+  },
+  {
+   "id": "md1ddd440",
+   "name": "matugen: hyprland_lua",
+   "enabled": true,
+   "input": "",
+   "template": "-- Auto-generated by Matugen\nreturn {\n    background = \"{{colors.background.default.hex}}\",\n    surface = \"{{colors.surface.default.hex}}\",\n    primary = \"{{colors.primary.default.hex}}\",\n    secondary = \"{{colors.secondary.default.hex}}\",\n    tertiary = \"{{colors.tertiary.default.hex}}\",\n    outline = \"{{colors.outline.default.hex}}\",\n    outline_variant = \"{{colors.outline_variant.default.hex}}\",\n    shadow = \"{{colors.shadow.default.hex}}\",\n    error = \"{{colors.error.default.hex}}\",\n}\n",
+   "output": "~/.config/hypr/modules/colors.lua",
+   "script": "hyprctl reload"
+  },
+  {
+   "id": "m596875b1",
+   "name": "matugen: fastfetch_logo",
+   "enabled": true,
+   "input": "",
+   "template": "#!/usr/bin/env bash\n\nINPUT=\"$HOME/Pictures/harddemon.png\"\nOUTPUT=\"$HOME/.config/fastfetch/logo-recolored.png\"\nCOLOR=\"{{colors.primary.default.hex}}\"\n\n# Check if the file in /tmp exists before running ImageMagick\nif [ -f \"$INPUT\" ]; then\n\nmagick \"$INPUT\" -alpha set -channel RGB -colorspace Gray +level-colors black,\"$COLOR\" +channel \"$OUTPUT\"\n\nfi\n",
+   "output": "~/.cache/matugen/recolor-logo.sh",
+   "script": "bash ~/.cache/matugen/recolor-logo.sh"
+  },
+  {
+   "id": "mc550fb52",
+   "name": "matugen: pywalfox",
+   "enabled": true,
+   "input": "",
+   "template": "{\n  \"wallpaper\": \"{{image}}\",\n  \"alpha\": \"100\",\n  \"special\": {\n    \"background\": \"{{colors.surface.default.hex}}\",\n    \"foreground\": \"{{colors.on_surface.default.hex}}\",\n    \"cursor\": \"{{colors.primary.default.hex}}\"\n  },\n  \"colors\": {\n    \"color0\": \"{{colors.surface.default.hex}}\",\n    \"color1\": \"{{colors.error.default.hex}}\",\n    \"color2\": \"{{colors.primary.default.hex}}\",\n    \"color3\": \"{{colors.tertiary.default.hex}}\",\n    \"color4\": \"{{colors.secondary.default.hex}}\",\n    \"color5\": \"{{colors.primary_container.default.hex}}\",\n    \"color6\": \"{{colors.secondary_container.default.hex}}\",\n    \"color7\": \"{{colors.on_surface.default.hex}}\",\n    \"color8\": \"{{colors.outline.default.hex}}\",\n    \"color9\": \"{{colors.error.default.hex}}\",\n    \"color10\": \"{{colors.primary.default.hex}}\",\n    \"color11\": \"{{colors.tertiary.default.hex}}\",\n    \"color12\": \"{{colors.secondary.default.hex}}\",\n    \"color13\": \"{{colors.primary_container.default.hex}}\",\n    \"color14\": \"{{colors.secondary_container.default.hex}}\",\n    \"color15\": \"{{colors.on_surface_variant.default.hex}}\"\n  }\n}\n",
+   "output": "~/.cache/wal/colors.json",
+   "script": "pywalfox update"
+  },
+  {
+   "id": "m3b021289",
+   "name": "matugen: spotify",
+   "enabled": true,
+   "input": "",
+   "template": "[matugen]\ntext               = {{colors.on_surface.default.hex_stripped}}\nsubtext            = {{colors.on_surface_variant.default.hex_stripped}}\nnav-active-text    = {{colors.on_secondary_container.default.hex_stripped}}\nmain               = {{colors.surface.default.hex_stripped}}\nmain-elevated      = {{colors.surface_container.default.hex_stripped}}\nhighlight          = {{colors.surface_container_high.default.hex_stripped}}\nhighlight-elevated = {{colors.surface_container_highest.default.hex_stripped}}\nsidebar            = {{colors.surface_container_low.default.hex_stripped}}\nplayer             = {{colors.surface_container_lowest.default.hex_stripped}}\ncard               = {{colors.surface_container.default.hex_stripped}}\nshadow             = {{colors.shadow.default.hex_stripped}}\nselected-row       = {{colors.on_surface.default.hex_stripped}}\nbutton             = {{colors.primary.default.hex_stripped}}\nbutton-active      = {{colors.primary.default.hex_stripped}}\nbutton-disabled    = {{colors.surface_variant.default.hex_stripped}}\ntab-active         = {{colors.secondary_container.default.hex_stripped}}\nnotification       = {{colors.inverse_surface.default.hex_stripped}}\nnotification-error = {{colors.error.default.hex_stripped}}\nmisc               = {{colors.outline.default.hex_stripped}}\n",
+   "output": "~/.config/spicetify/Themes/Sleek/color.ini",
+   "script": "spicetify apply -n"
+  }
+ ],
+ "settings": {
+  "terminals": true
+ }
+}

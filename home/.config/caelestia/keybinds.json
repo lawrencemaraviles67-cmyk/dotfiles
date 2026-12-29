@@ -1,0 +1,19 @@
+{
+ "settings": {
+  "dup": "block",
+  "checkConfig": true
+ },
+ "items": [
+  {
+   "id": "voicetype",
+   "name": "Voice typing on/off",
+   "enabled": true,
+   "keys": "",
+   "kind": "command",
+   "arg": "qs -c caelestia ipc call voicetype toggle",
+   "release": false,
+   "repeating": false,
+   "description": "Voice typing on/off"
+  }
+ ]
+}

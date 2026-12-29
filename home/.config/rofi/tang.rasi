@@ -1,0 +1,83 @@
+@import "~/.config/rofi/colors.rasi"
+
+configuration {
+    modi:            "drun,run,window,Orbit:/home/kin/.config/rofi/orbit-btn.sh";
+    show-icons:      true;
+    icon-theme:      "Papirus"; /* Optional: change to your installed icon pack name */
+    display-drun:    "Apps";
+    display-run:     "Run";
+    display-window:  "Windows";
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
+}
+
+* {
+    background-color: transparent;
+    text-color:       #ffffff;
+    font:             "Sans 12";
+}
+
+window {
+    width:            1000px;
+    border:           2px;
+    border-color:     @selected;
+    border-radius:    12px;
+    background-color: rgba(20, 20, 30, 0.1);
+    /* Place the image behind the entire window */
+    background-image: url("~/.local/state/caelestia/wallpaper/current", width);
+}
+
+mainbox {
+    /* Optional: dark tint over the image so white text is easy to read */
+    expand:           false;   
+    background-color: rgba(20, 20, 20, 0.40);
+    padding:          20px;
+    spacing:          15px;
+    children:         [ inputbar, listview, mode-switcher ];
+}
+
+inputbar {
+    background-color: rgba(20, 20, 30, 0.40);
+    border-radius:    8px;
+    padding:          10px;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    enabled: false;
+}
+
+listview {
+    lines:        8;
+    dynamic:      true;
+    fixed-height: false;
+    spacing:      5px;
+}
+
+element {
+    padding:       8px;
+    border-radius: 6px;
+}
+
+element selected {
+    background-color: @selected;
+    text-color:       @background;
+}
+
+mode-switcher {
+    enabled: true;
+    spacing: 10px;
+}
+
+button {
+    padding:          8px;
+    border-radius:    8px;
+    background-color: rgba(20, 20, 30, 0.50);
+    text-color:       #ffffff;
+    cursor:           pointer;
+}
+
+button selected {
+    background-color: @selected;
+    text-color:       @background;
+}

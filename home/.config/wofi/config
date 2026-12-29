@@ -1,0 +1,18 @@
+show=drun,run
+# This is the exact key Wofi needs to enable application icons
+allow_images=true
+# Forces the sizing layout so it doesn't default to 0px
+image_size=24
+width=1300
+height=500
+location=center
+prompt=
+filter_rate=100
+allow_markup=true
+no_actions=true
+halign=fill
+orientation=vertical
+content_type=application/x-desktop
+insensitive=true
+hide_scroll=true
+parse_action=true

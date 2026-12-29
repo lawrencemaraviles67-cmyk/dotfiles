@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+
+# Paths & Isolation Configurations
+QUARANTINE_DIR="$HOME/.local/share/antivirus/quarantine"
+LOG_DIR="$HOME/.local/share/antivirus/logs"
+LOG_FILE="$LOG_DIR/scan_$(date +%Y%m%d_%H%M%S).log"
+
+# Setup necessary structural directories
+mkdir -p "$QUARANTINE_DIR"
+mkdir -p "$LOG_DIR"
+
+# Universal User Interface Heading
+echo -e "\033[1;36m========================================================\033[0m"
+echo -e "\033[1;36m       COSMIC SYSTEM DEFENSE ENGINE (CLAMAV HUD)        \033[0m"
+echo -e "\033[1;36m========================================================\033[0m"
+
+# Target Path Identification
+TARGET="${1:-$HOME}"
+if [ ! -d "$TARGET" ] && [ ! -f "$TARGET" ]; then
+    echo -e "\033[1;31m❌ ERROR: Target path '$TARGET' does not exist.\033[0m"
+    exit 1
+fi
+
+echo -e "\033[0;33m🛰️ Scanning Target Location:\033[0m $TARGET"
+echo -e "\033[0;33m📝 Activity Log Destination:\033[0m $LOG_FILE"
+echo -e "\033[0;33m☣️ Isolated Threat Vault:\033[0m $QUARANTINE_DIR"
+echo -e "\033[1;36m--------------------------------------------------------\033[0m"
+echo "Initializing engine components... Scanning running processes..."
+
+# Execute Core Clamscan Binary Engine
+# Note: Scanning filesystem as a regular user minimizes risk of root exploitation.
+clamscan --recursive \
+         --infected \
+         --bell \
+         --log="$LOG_FILE" \
+         --move="$QUARANTINE_DIR" \
+         "$TARGET"
+
+SCAN_EXIT_CODE=$?
+
+# Analyze Scan Summary Report Output
+echo -e "\033[1;36m--------------------------------------------------------\033[0m"
+if [ $SCAN_EXIT_CODE -eq 0 ]; then
+    echo -e "\033[1;32m🛡️ TELEMETRY CLEAN: No system anomalies found.\033[0m"
+elif [ $SCAN_EXIT_CODE -eq 1 ]; then
+    echo -e "\033[1;31m🚨 CONTAGION DETECTED: Threat signatures intercepted!\033[0m"
+    echo -e "\033[0;31m   Malicious items moved to the Isolated Threat Vault.\033[0m"
+else
+    echo -e "\033[1;33m⚠️ SCAN INTERRUPTED: An operational anomaly occurred.\033[0m"
+fi
+echo -e "\033[1;36m========================================================\033[0m"

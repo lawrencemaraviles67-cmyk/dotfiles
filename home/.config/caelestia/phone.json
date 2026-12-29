@@ -1,0 +1,16 @@
+{
+    "appsInPhone": true,
+    "audioSigil": false,
+    "auroraViz": false,
+    "brightViz": false,
+    "confirmClose": false,
+    "confirmNotif": false,
+    "edgeLight": false,
+    "keyboard": true,
+    "lockEnabled": false,
+    "navIcons": true,
+    "phoneEnabled": true,
+    "universalViz": true,
+    "userPassword": false,
+    "vizTags": ""
+}
