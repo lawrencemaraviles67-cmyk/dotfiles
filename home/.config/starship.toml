@@ -1,0 +1,316 @@
+# version: 1.0.0
+
+add_newline = false
+continuation_prompt = "[•• ](dimmed white)"
+
+format = """($nix_shell$container$fill$git_metrics\n)$cmd_duration\
+$hostname\
+$localip\
+$shlvl\
+$shell\
+$env_var\
+$jobs\
+$sudo\
+$username\
+$character"""
+
+right_format = """
+$singularity\
+$kubernetes\
+$directory\
+$vcsh\
+$fossil_branch\
+$git_branch\
+$git_commit\
+$git_state\
+$git_status\
+$hg_branch\
+$pijul_channel\
+$docker_context\
+$package\
+$c\
+$cmake\
+$cobol\
+$daml\
+$dart\
+$deno\
+$dotnet\
+$elixir\
+$elm\
+$erlang\
+$fennel\
+$golang\
+$guix_shell\
+$haskell\
+$haxe\
+$helm\
+$java\
+$julia\
+$kotlin\
+$gradle\
+$lua\
+$nim\
+$nodejs\
+$ocaml\
+$opa\
+$perl\
+$php\
+$pulumi\
+$purescript\
+$python\
+$raku\
+$rlang\
+$red\
+$ruby\
+$rust\
+$scala\
+$solidity\
+$swift\
+$terraform\
+$vlang\
+$vagrant\
+$zig\
+$buf\
+$conda\
+$meson\
+$spack\
+$memory_usage\
+$aws\
+$gcloud\
+$openstack\
+$azure\
+$crystal\
+$custom\
+$status\
+$os\
+$battery\
+$time"""
+
+[fill]
+symbol = ' '
+
+[character]
+format = "$symbol "
+success_symbol = "[](bold fg:243)"
+error_symbol = "[](bold fg:244)"
+vimcmd_symbol = "[](bold dimmed green)"
+vimcmd_replace_one_symbol = "◌"
+vimcmd_replace_symbol = "○"
+vimcmd_visual_symbol = "●"
+
+
+[env_var.VIMSHELL]
+format = "[](green)[$env_value](bg:green fg:black italic)[](green) "
+style = 'green italic'
+
+[sudo]
+format = "[](bright-purple)[$symbol](bg:bright-purple fg:black bold italic)[](bright-purple) "
+style = "bold italic bright-purple"
+symbol = "⋈┈"
+disabled = false
+
+[username]
+style_user = "bg:bright-yellow fg:black bold italic"
+style_root = "bg:purple fg:white bold italic"
+format = "[](bright-yellow)[⭘ $user]($style)[](bright-yellow) "
+disabled = false
+show_always = false
+
+[directory]
+home_symbol = "⌂"
+truncation_length = 2
+truncation_symbol = "○ "
+read_only = " ◈"
+use_os_path_sep = true
+style = "bg:blue fg:black italic"
+format = ' [](blue)[$path]($style)[$read_only](bg:blue fg:black)[](blue)'
+repo_root_style = 'bg:blue fg:black bold'
+repo_root_format = ' [](blue)[$before_root_path](bg:blue fg:black)[$repo_root]($repo_root_style)[$path]($style)[$read_only](bg:blue fg:black) [●](bg:blue fg:black bold)[](blue)'
+
+[cmd_duration]
+min_time = 0
+format = "[](white)[● $duration](bg:white fg:black italic)[](white) "
+
+[jobs]
+format = "[](blue)[$symbol$number](bg:blue fg:black bold)[](blue) "
+style = "white"
+symbol = "● "
+
+[localip]
+ssh_only = true
+format = " [](magenta)[◯ $localipv4](bg:magenta fg:black bold)[](magenta) "
+disabled = false
+
+[time]
+disabled = false
+format = " [](bright-black)[$time](bg:bright-black fg:white italic)[](bright-black)"
+time_format = "%R"
+utc_time_offset = "local"
+style = "italic dimmed white"
+
+[battery]
+format = " [](bright-black)[$percentage $symbol]($style)[](bright-black)"
+full_symbol = "●"
+charging_symbol = "[↑](bg:bright-black fg:green italic bold)"
+discharging_symbol = "↓"
+unknown_symbol = "◌"
+empty_symbol = "○"
+
+[[battery.display]]
+threshold = 20
+style = "bg:bright-black fg:red italic bold"
+
+[[battery.display]]
+threshold = 60
+style = "bg:bright-black fg:bright-purple italic"
+
+[[battery.display]]
+threshold = 70
+style = "bg:bright-black fg:yellow italic"
+
+[git_branch]
+format = " [](bright-blue)[$symbol $branch(:$remote_branch)]($style)[](bright-blue)"
+symbol = "●"
+style = "bg:bright-blue fg:black italic bold"
+truncation_symbol = "⋯"
+truncation_length = 11
+ignore_branches = ["main", "master"]
+only_attached = true
+
+[git_metrics]
+format = '([](green)[▴ $added]($added_style)[](green))([](red)[▿ $deleted]($deleted_style)[](red))'
+added_style = 'bg:green fg:black italic bold'
+deleted_style = 'bg:red fg:black italic bold'
+ignore_submodules = true
+disabled = false
+
+[git_status]
+style = "bg:bright-black fg:bright-blue bold italic"
+#format = "([ [](bright-black)($ahead_behind$staged$modified$untracked$renamed$deleted$conflicted$stashed)[](bright-black)])"
+conflicted = "[◪◦](bg:bright-black fg:bright-magenta italic)"
+ahead = "[▴│[${count}](bg:bright-black fg:white bold)│](bg:bright-black fg:green italic)"
+behind = "[▿│[${count}](bg:bright-black fg:white bold)│](bg:bright-black fg:red italic)"
+diverged = "[◇ ▴┤[${ahead_count}](bg:bright-black fg:white)│▿┤[${behind_count}](bg:bright-black fg:white)│](bg:bright-black fg:bright-magenta italic)"
+untracked = "[◌◦](bg:bright-black fg:bright-yellow italic)"
+stashed = "[●◈](bg:bright-black fg:white italic)"
+modified = "[●◦](bg:bright-black fg:yellow italic)"
+staged = "[●┤[$count](bg:bright-black fg:white bold)│](bg:bright-black fg:bright-cyan italic)"
+renamed = "[◎◦](bg:bright-black fg:bright-blue italic)"
+deleted = "[✕](bg:bright-black fg:red italic)"
+
+[deno]
+format = " [](green)[deno ∫ $version](bg:green fg:black bold)[](green)"
+version_format = "${raw}"
+
+[lua]
+format = " [](bright-yellow)[lua ${symbol}${version}]($style)[](bright-yellow)"
+version_format = "${raw}"
+symbol = "⨀ "
+style = "bg:bright-yellow fg:black bold"
+
+[nodejs]
+format = " [](bright-green)[node ◫ ($version)](bg:bright-green fg:black bold)[](bright-green)"
+version_format = "${raw}"
+detect_files = ["package-lock.json", "yarn.lock"]
+detect_folders = ["node_modules"]
+detect_extensions = []
+
+[python]
+format = " [](bright-yellow)[py ${symbol}${version}]($style)[](bright-yellow)"
+symbol = "● "
+version_format = "${raw}"
+style = "bg:bright-yellow fg:black bold"
+
+[ruby]
+format = " [](red)[rb ${symbol}${version}]($style)[](red)"
+symbol = "◆ "
+version_format = "${raw}"
+style = "bg:red fg:black bold"
+
+[rust]
+format = " [](red)[rs $symbol$version]($style)[](red)"
+symbol = "⊃ "
+version_format = "${raw}"
+style = "bg:red fg:black bold"
+
+[package]
+format = " [](yellow)[pkg $symbol$version]($style)[](yellow)"
+version_format = "${raw}"
+symbol = "◨ "
+style = "bg:yellow fg:black italic bold"
+
+[swift]
+format = " [](bright-red)[sw ${symbol}${version}]($style)[](bright-red)"
+symbol = "● "
+style = "bg:bright-red fg:black bold"
+version_format = "${raw}"
+
+[aws]
+disabled = true
+format = " [](blue)[aws $symbol $profile $region]($style)[](blue)"
+style = "bg:blue fg:black bold"
+symbol = "● "
+
+[buf]
+symbol = "● "
+format = " [](bright-black)[buf $symbol $version $buf_version](bg:bright-black fg:white)[](bright-black)"
+
+[c]
+symbol = "ℂ "
+format = " [](bright-black)[$symbol($version(-$name))](bg:bright-black fg:white)[](bright-black)"
+
+[conda]
+symbol = "◯ "
+format = " [](bright-black)[conda $symbol$environment](bg:bright-black fg:white)[](bright-black)"
+
+[dart]
+symbol = "● "
+format = " [](bright-black)[dart $symbol($version )](bg:bright-black fg:white)[](bright-black)"
+
+[docker_context]
+symbol = "◧ "
+format = " [](blue)[docker $symbol$context](bg:blue fg:black bold)[](blue)"
+
+[elixir]
+symbol = "● "
+format = " [](bright-black)[exs $symbol $version OTP $otp_version](bg:bright-black fg:white)[](bright-black)"
+
+[elm]
+symbol = "◩ "
+format = " [](bright-black)[elm $symbol($version )](bg:bright-black fg:white)[](bright-black)"
+
+[golang]
+symbol = "∩ "
+format = " [](bright-black)[go $symbol($version )](bg:bright-black fg:white)[](bright-black)"
+
+[haskell]
+symbol = "λ "
+format = " [](bright-black)[hs $symbol($version )](bg:bright-black fg:white)[](bright-black)"
+
+[java]
+symbol = "∪ "
+format = " [](bright-black)[java ${symbol}(${version} )](bg:bright-black fg:white)[](bright-black)"
+
+[julia]
+symbol = "◎ "
+format = " [](bright-black)[jl $symbol($version )](bg:bright-black fg:white)[](bright-black)"
+
+[memory_usage]
+symbol = "••• "
+format = " [](bright-black)[mem ${ram}( ${swap})](bg:bright-black fg:white)[](bright-black)"
+
+[nim]
+symbol = "••• "
+format = " [](bright-black)[nim $symbol($version )](bg:bright-black fg:white)[](bright-black)"
+
+[nix_shell]
+style = 'bg:blue fg:black bold italic'
+symbol = '✶'
+format = '[](blue)[$symbol nix⎪$state⎪ $name]($style)[](blue) '
+impure_msg = '[⌽](bg:blue fg:red bold)'
+pure_msg = '[⌾](bg:blue fg:green bold)'
+unknown_msg = '[◌](bg:blue fg:yellow bold)'
+
+[spack]
+symbol = "◇ "
+format = " [](bright-black)[spack $symbol$environment](bg:bright-black fg:white)[](bright-black)"

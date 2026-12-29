@@ -1,0 +1,10 @@
+# mechsim settings. Change them with mechsim commands, or edit this file
+# and run "mechsim rest" to apply.
+
+# Keyboard sound pack (see "mechsim packs").
+PACK=leobog-reaper
+# 0-100
+VOLUME=67
+# 0 ignores mouse buttons and the wheel.
+# 0 suppresses desktop notifications.
+NOTIFY=0

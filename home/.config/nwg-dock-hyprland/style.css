@@ -1,0 +1,51 @@
+@import url("colors.css");
+
+window {
+    background-color: rgba(0, 0, 0, 0.30); 
+    border-radius: 50px;
+    border-style: none;
+    border-width: 1px;
+    border-color: rgba(156, 142, 122, 0.3)
+}
+
+#box {
+    padding: 10px
+}
+
+#active {
+    border-bottom: solid 1px;
+    border-color: rgba(255, 255, 255, 0.4)
+}
+
+button, image {
+    background: none;
+    border-style: none;
+    box-shadow: none;
+    color: #999
+}
+
+button {
+    background-color: transparent;
+    padding: 4px;
+    margin-left: 4px;
+    margin-right: 4px;
+    color: #eee;
+    font-size: 12px
+}
+
+button:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 2px;
+}
+
+button:focus {
+    box-shadow: none
+}
+
+#box {
+    /* Style, width, and color of your outline */
+    border: 2px solid @text; 
+    
+    /* Optional: Matches the roundness of the border to your dock's design */
+    border-radius: 50px;
+}

@@ -1,0 +1,46 @@
+@import url("colors.css");
+window {
+    /* Changed background hex to an rgba value with 0.20 alpha (80% transparent) */
+    background-color: rgba(0, 0, 0, 0.70);
+    border-radius: 10px;
+    border-style: none;
+    border-width: 1px;
+    border-color: @accent;
+}
+
+#box {
+    /* Define attributes of the box surrounding icons here */
+    padding: 10px
+}
+
+#active {
+    /* This is to underline the button representing the currently active window */
+    border-bottom: solid 1px;
+    border-color: rgba(0, 0, 0, 0.70);
+}
+
+button, image {
+    background: none;
+    border-style: none;
+    box-shadow: none;
+    color: #999
+}
+
+button {
+    background-color: transparent;
+    padding: 4px;
+    margin-left: 4px;
+    margin-right: 4px;
+    color: #eee;
+    font-size: 12px
+}
+
+button:hover {
+    background-color: rgba(50, 50, 50, 0.5);
+    border-radius: 2px;
+}
+
+button:focus {
+    box-shadow: none
+}
+

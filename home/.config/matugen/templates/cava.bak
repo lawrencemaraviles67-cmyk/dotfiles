@@ -1,6 +1,0 @@
-[color]
-gradient = 1
-gradient_count = 4
-
-gradient_color_1 = '{{colors.surface_container.default.hex}}'
-gradient_color_2 = '{{colors.secondary.default.hex}}'

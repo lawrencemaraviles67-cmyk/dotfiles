@@ -1,0 +1,16 @@
+[global]
+duration = 1.0
+shift = 150
+easing = "sine"
+
+# Layer 1: Bottom backdrop (This must be a solid, non-transparent image)
+[[global.layers]]
+path = "/usr/share/backgrounds/default.png"
+shift_multiplier = 0.3
+opacity = 1.0
+
+# Layer 2: Your overlay (Replace 'yourusername' with your actual system login name)
+[[global.layers]]
+path = "/home/yourusername/Pictures/11.png"
+shift_multiplier = 1.0
+opacity = 1.0
