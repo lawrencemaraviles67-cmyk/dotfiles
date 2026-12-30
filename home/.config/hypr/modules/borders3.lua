@@ -3,10 +3,10 @@ hl.config({
     border_size = 2,
     col = {
       active_border = {
-        colors = { '#b9eee0', '#242e2b' },
+        colors = { '#ffdbd5', '#372926' },
         angle = 90
       },
-      inactive_border = '#242e2b', 
+      inactive_border = '#372926', 
     },
   },
 })

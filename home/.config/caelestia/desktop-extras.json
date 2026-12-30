@@ -3,7 +3,7 @@
  "alarmRing": "",
  "alarmSnooze": "0",
  "alarms": "[]",
- "appUses": "{\"kitty\":1,\"firefox\":54,\"com.anthropic.Claude\":31,\"org.gnome.Showtime\":1,\"com.github.th-ch.youtube-music\":5,\"SysMonTask\":1,\"spotify\":3,\"guvcview\":2,\"com.obsproject.Studio\":2}",
+ "appUses": "{\"kitty\":1,\"firefox\":54,\"com.anthropic.Claude\":32,\"org.gnome.Showtime\":1,\"com.github.th-ch.youtube-music\":5,\"SysMonTask\":1,\"spotify\":3,\"guvcview\":2,\"com.obsproject.Studio\":2}",
  "areaWidth": 0.55,
  "auroraBlend": "normal",
  "auroraFront": false,

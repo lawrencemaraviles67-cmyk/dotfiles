@@ -6,27 +6,27 @@ method = noncurses
 [color]
 gradient = 1
 gradient_count = 2
-# gradient_color_1 = '#9dd1c3'
+# gradient_color_1 = '#f9b6aa'
 # gradient_color_1 = '#000000'
 # default here
-# gradient_color_1 = '#131b19'
-# gradient_color_2 = '#b1ccc4'
+# gradient_color_1 = '#221715'
+# gradient_color_2 = '#e7bdb5'
 # not default
-# gradient_color_2 = '#dbf5ff'
-# gradient_color_1 = '#19211f'
+# gradient_color_2 = '#ffddb0'
+# gradient_color_1 = '#291d1b'
 
-# gradient_color_2 = '#9dd1c3'
-# gradient_color_1 = '#1e2825'
+# gradient_color_2 = '#f9b6aa'
+# gradient_color_1 = '#302220'
 
 # TOP: The medium-light green highlight peak
-# gradient_color_2 = '#b9eee0'
+# gradient_color_2 = '#ffdbd5'
 
 
 
 
 # BOTTOM: Medium color layer (A clean, visible mid-tone green base)
-gradient_color_1 = '#242e2b'
+gradient_color_1 = '#372926'
 
 # TOP: Medium-light layer (A soft, illuminated mint highlight without neon glare)
-gradient_color_2 = '#b9eee0'
+gradient_color_2 = '#ffdbd5'
 
